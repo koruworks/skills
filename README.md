@@ -50,6 +50,7 @@ your principles, doc map, product status page or decision records, it means
 | [commit-changes](skills/commit-changes/SKILL.md) | Write a commit message sized to the change, for `git log` and for changelog writers; show it, commit on approval, never push. |
 | [merge-branch](skills/merge-branch/SKILL.md) | Merge as a review gate: survey, check against principles, ask about product-shaping conflicts, choose the direction. |
 | [fix-bug](skills/fix-bug/SKILL.md) | Fix a bug or make a small improvement: root cause, justified solution, and the simplification the bug points at. |
+| [write-release-notes](skills/write-release-notes/SKILL.md) | Write the next release's descriptor and notes for a channel, following the project's own release-writing instructions; never publishes. |
 
 ### How they chain
 
@@ -61,7 +62,7 @@ every rev:   draft-* / build-feature ⇄ review-doc   (or answer-notes-loop ⇄ 
 sign-off:    finalize-doc  →  <STEM>.final.md is what gets executed
 end of run:  write-acceptance (finished work)  ·  write-handoff (work still owed)
 next session: resume-handoff → execute-plan / execute-roadmap
-throughout:  commit-changes · merge-branch · fix-bug
+throughout:  commit-changes · merge-branch · fix-bug · write-release-notes
 ```
 
 A small change that touches one area, adds no persistent state, no external

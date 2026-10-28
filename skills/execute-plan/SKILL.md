@@ -63,6 +63,9 @@ model or effort directive, e.g.:
    `PRINCIPLES.md`, `AGENTS.md`, `CONTRIBUTING.md` or similar), if it has
    them, plus the area docs for the code this plan touches. Ground every
    implementation choice in them.
+   Read `docs/acceptances/ATTENTION.md` too, if the project has one — the
+   systematic lessons from acceptance testing. Hold every phase to the entries
+   that apply; they are what the last acceptance found missing.
 4. **Check against the main integration branch.** `git fetch`, then
    `git log --oneline <branch>..<main>`, where `<main>` is the main
    integration branch (e.g. `main` or `dev`). If the branch is behind, say so

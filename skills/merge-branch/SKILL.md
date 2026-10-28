@@ -9,6 +9,9 @@ A merge is the moment changes enter the shared line, so it doubles as a review
 gate. Judge the incoming changes against the project's stated principles (a
 `PRINCIPLES.md`, `AGENTS.md`, `CONTRIBUTING.md` or similar), if it has them,
 before they land.
+`docs/acceptances/ATTENTION.md`, if the project has one, is part of that
+standard: a change that repeats a lesson acceptance already taught is a
+finding.
 
 **Never assume or take a product decision.** Resolving a conflict or reviewing
 a change can quietly decide what the customer sees or how the product behaves —

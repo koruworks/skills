@@ -50,6 +50,9 @@ The argument names the scope and optionally models and effort, e.g.:
 3. **Read the project's stated principles** (a `PRINCIPLES.md`, `AGENTS.md`,
    `CONTRIBUTING.md` or similar), if it has them, and the doc's execution
    contract / standing requirements. You will hold every sub-agent to both.
+   Add `docs/acceptances/ATTENTION.md`, if the project has one — the
+   systematic lessons from acceptance testing — to every sub-agent's brief,
+   and review each result against the entries that apply.
 4. **Check against the main integration branch.** `git fetch`, then
    `git log --oneline <branch>..<main>`, where `<main>` is the main
    integration branch (e.g. `main` or `dev`). If the feature branch is

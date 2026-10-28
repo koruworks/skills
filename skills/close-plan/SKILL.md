@@ -72,6 +72,16 @@ Go through `ACCEPTANCE.md` check by check exactly as
 unverified work; it was on that list because reading the code could not
 settle it, so reading the code cannot settle it now either.
 
+The results are beside the checks if
+[start-acceptance](../start-acceptance/SKILL.md) ran. If
+`docs/acceptances/ATTENTION.<feature>.md` still exists,
+[end-acceptance](../end-acceptance/SKILL.md) has not run: run it, or ask,
+before the feature's record is deleted. If this review itself surfaces a
+lesson that is systematic — a class of missed requirement, bug or design
+error, not an instance — add it to that file as a candidate (create the file
+if needed) and run end-acceptance, rather than editing `ATTENTION.md`
+directly: the feature's record goes with the folder, the lesson must not.
+
 ## The triage — echo it back before touching a file
 
 Every phase in the plan, and every entry in the questions log and any

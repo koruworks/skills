@@ -77,6 +77,10 @@ another.
    modular, highly re-usable design; treat every touched area as an
    opportunity to improve the code, including breaking large files into
    modules.
+   Read `docs/acceptances/ATTENTION.md` as well, if the project has one: the
+   systematic lessons from acceptance testing — missed requirements, recurring
+   bugs, design errors. Check every milestone and plan against the entries
+   that apply, and say in the roadmap which ones you applied.
 4. **Before writing, ask the user:**
    - their recommendations for this roadmap;
    - the use cases and verification tests that define success, so the

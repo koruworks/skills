@@ -47,6 +47,9 @@ the loop never writes past rev4 on its own.
    (a `PRINCIPLES.md`, `AGENTS.md`, `CONTRIBUTING.md` or similar), if it has
    them, before acting. You are taking over the author's voice, and the
    reviewer will check that each finding was resolved rather than restated.
+   Read `docs/acceptances/ATTENTION.md` too, if the project has one — the
+   systematic lessons from acceptance testing. A finding that matches an
+   entry there is not one to argue with.
 3. Tell the user in one line what you found and that you are entering the
    loop: the feature, the stem, the rev you are waiting on notes for, and the
    round cap.

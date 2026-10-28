@@ -77,6 +77,9 @@ The argument names what to review (e.g. `/review-doc tasks`).
    guidance it keeps. Together with the product shape they are the review
    standard: every finding should cite the shape, a principle, the notes, or
    the code.
+   Read `docs/acceptances/ATTENTION.md` too, if the project has one — the
+   systematic lessons from acceptance testing. A doc that repeats an entry
+   there is a finding, and the entry is the citation.
 4. Read every earlier rev and its `.notes.md` so you do not re-open what a
    previous round already settled, and so you can check that the new rev
    actually addressed the previous notes rather than talking around them.

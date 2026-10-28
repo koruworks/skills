@@ -97,6 +97,16 @@ a green suite. If a check is still worth running after this feature closes —
 a regression, not a one-time acceptance — it moves to the feature's live test
 plan before `ACCEPTANCE.md` is deleted.
 
+The results are beside the checks if
+[start-acceptance](../start-acceptance/SKILL.md) ran. If
+`docs/acceptances/ATTENTION.<feature>.md` still exists,
+[end-acceptance](../end-acceptance/SKILL.md) has not run: run it, or ask,
+before the feature's record is deleted. If this review itself surfaces a
+lesson that is systematic — a class of missed requirement, bug or design
+error, not an instance — add it to that file as a candidate (create the file
+if needed) and run end-acceptance, rather than editing `ATTENTION.md`
+directly: the feature's record goes with the folder, the lesson must not.
+
 ## The triage — echo it back before touching a file
 
 Every milestone and plan in the final doc, and every entry in the questions

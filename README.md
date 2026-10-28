@@ -23,6 +23,11 @@ The skills share a few convictions:
   checked before anything is called done.
 - **Persisted schema or format changes are announced** ("this changes the
   database schema"), approved, and first run against disposable data.
+- **Acceptance teaches the next feature.** What a person finds when they try
+  the work is recorded beside its check; what looks systematic waits as a
+  candidate, and only what the user confirms, in the user's words, reaches
+  `docs/acceptances/ATTENTION.md`, which every skill that shapes, plans,
+  builds or reviews reads first.
 
 They assume nothing about your project beyond git. Where a skill mentions
 your principles, doc map, product status page or decision records, it means
@@ -43,12 +48,17 @@ your principles, doc map, product status page or decision records, it means
 | [execute-plan](skills/execute-plan/SKILL.md) | Build a `PLAN.final.md` yourself, phase by phase, one verified commit per phase, questions recorded instead of blocking. |
 | [execute-roadmap](skills/execute-roadmap/SKILL.md) | Deliver a `ROADMAP.final.md` as a lead: one sub-agent per plan (isolated checkouts where possible), review, verify, merge, commit. |
 | [write-acceptance](skills/write-acceptance/SKILL.md) | Write `ACCEPTANCE.md`: the ordered checklist of what only a person can verify, each step with its observable. |
+| [start-acceptance](skills/start-acceptance/SKILL.md) | Open an acceptance session: point at or write `ACCEPTANCE.md`, record each note, screenshot and correction beside its check, and write what looks systematic to `ATTENTION.<feature>.md`. |
+| [end-acceptance](skills/end-acceptance/SKILL.md) | Close acceptance: compare each open `ATTENTION.<feature>.md` with `docs/acceptances/ATTENTION.md`, settle every new lesson and its exact wording with the user, then retire the feature file. |
+| [start-pr-review](skills/start-pr-review/SKILL.md) | Review someone else's pull request: ask for the spec, hold the diff to the principles, flag unnecessary complexity and smelly code, record decisions on the PR, then hand over to start-acceptance. |
+| [end-pr-review](skills/end-pr-review/SKILL.md) | Close a PR review: check every change made in the session is explained, write the summary the author reads, run end-acceptance, recommend a verdict. |
 | [write-handoff](skills/write-handoff/SKILL.md) | Write `HANDOFF.md` so a fresh session can pick up unfinished work: tree state, where to resume, the traps. |
 | [resume-handoff](skills/resume-handoff/SKILL.md) | Read a handoff, verify it against the tree, propose merge and scope, wait for the user, then continue. |
 | [close-plan](skills/close-plan/SKILL.md) | Retire a finished plan: review acceptance, triage every phase, fold landed work into existing pages, carry the rest to a V2 rev1. |
 | [close-roadmap](skills/close-roadmap/SKILL.md) | The same for a roadmap: decision records, architecture and product docs, a folder README, `ROADMAP-V2.rev1.md`. |
 | [commit-changes](skills/commit-changes/SKILL.md) | Write a commit message sized to the change, for `git log` and for changelog writers; show it, commit on approval, never push. |
 | [merge-branch](skills/merge-branch/SKILL.md) | Merge as a review gate: survey, check against principles, ask about product-shaping conflicts, choose the direction. |
+| [merge-branch-mac](skills/merge-branch-mac/SKILL.md) | Merge Windows-first work into the mac branch: merge-branch's gate, then a per-change verdict (translates, needs a mac seam, deferred) recorded in the platform catch-up tracker. |
 | [fix-bug](skills/fix-bug/SKILL.md) | Fix a bug or make a small improvement: root cause, justified solution, and the simplification the bug points at. |
 | [write-release-notes](skills/write-release-notes/SKILL.md) | Write the next release's descriptor and notes for a channel, following the project's own release-writing instructions; never publishes. |
 
@@ -61,8 +71,11 @@ draft-experience ──► draft-technical ──► build-feature ──► exe
 every rev:   draft-* / build-feature ⇄ review-doc   (or answer-notes-loop ⇄ review-doc-loop)
 sign-off:    finalize-doc  →  <STEM>.final.md is what gets executed
 end of run:  write-acceptance (finished work)  ·  write-handoff (work still owed)
+acceptance:  start-acceptance → verdicts beside the checks, candidates in ATTENTION.<feature>.md
+             end-acceptance → lessons promoted, in the user's words, to docs/acceptances/ATTENTION.md
+a PR:        start-pr-review → start-acceptance → end-acceptance → end-pr-review
 next session: resume-handoff → execute-plan / execute-roadmap
-throughout:  commit-changes · merge-branch · fix-bug · write-release-notes
+throughout:  commit-changes · merge-branch · merge-branch-mac · fix-bug · write-release-notes
 ```
 
 A small change that touches one area, adds no persistent state, no external
@@ -84,8 +97,10 @@ through revisions:
 | `<STEM>.revN.notes.md` | review-doc | Review notes on one rev; the first line is the verdict. |
 | `<STEM>.final.md` | finalize-doc | The signed-off rev plus the collapsed history. The only executable document. |
 | `EXECUTION.md` | execute-plan / execute-roadmap | What landed (with hashes), what was deferred, what was and was not verified. |
-| `ACCEPTANCE.md` | write-acceptance | The checklist a person works through to accept the work. |
+| `ACCEPTANCE.md` | write-acceptance, start-acceptance | The checklist a person works through to accept the work, with each verdict recorded beside its check. |
 | `HANDOFF.md` | write-handoff | The briefing for the next session; consumed and deleted by resume-handoff. |
+| `docs/acceptances/ATTENTION.<feature>.md` | start-acceptance | The candidates one feature's acceptance raised — findings that look like patterns, not incidents — each with why and a draft of what to do instead. Settled and deleted by end-acceptance. |
+| `docs/acceptances/ATTENTION.md` | end-acceptance | Project-wide, not per feature: the systematic lessons from acceptance testing — missed requirements, recurring bugs, design errors — grouped by the stage that should catch them, each in wording the user settled. Every skill that shapes, plans, builds or reviews reads it first. |
 | `<STEM>-V2.rev1.md` | close-plan / close-roadmap | What is still owed, re-entering the review cycle. |
 
 **Open questions** go wherever the project keeps them. If it has no
@@ -114,15 +129,16 @@ the `name:` in its front matter are the same.
   | `write` | write a document that is not reviewed |
   | `resume` / `close` | pick up unfinished work, or retire finished work |
   | `commit` / `merge` / `fix` | git and code work |
+  | `start` / `end` | open a session the user drives and keep its record, or close it out |
 
 - **Object** is the document stem the skill writes or reads, lowercase:
   `experience`, `technical`, `plan`, `roadmap`, `handoff`, `acceptance`.
   `doc` means any stem. Git skills name what they act on (`branch`,
-  `changes`).
+  `changes`, `pr-review`).
 - **Size** is said only by `plan` (one person) versus `roadmap` (parallel
   agents), never by adjectives like `large`, `small` or `new`.
 - **Qualifier** only names a mode or a target: `-loop` runs without the user
-  relaying each round.
+  relaying each round, `-mac` merges into the mac branch.
 
 ## Install
 

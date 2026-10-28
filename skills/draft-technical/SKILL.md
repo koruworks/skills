@@ -120,6 +120,10 @@ another.
    instrument before guessing; every component can be asked what it is doing;
    a thread that answers a person never waits on the world; push mechanism
    down; retire state, do not erase it.
+   Then read `docs/acceptances/ATTENTION.md`, if the project has one — the
+   design errors and missed requirements acceptance testing keeps finding. A
+   design that repeats one of them is not ready for review; say which entries
+   you checked it against.
 4. Read the project's description of what a person can already do, its record
    of deliberately deferred work (reopening a deferral is the user's
    decision), the area docs for the code you will touch, and any decision

@@ -80,6 +80,9 @@ In this order, and all of it before the first command that changes the tree:
    a copy the moment it was written.
 4. **The project's stated principles** (a `PRINCIPLES.md` or similar), if it
    has them, and the area docs for the code this work touches.
+   And `docs/acceptances/ATTENTION.md`, if the project has one — the
+   systematic lessons from acceptance testing, which the work you are
+   resuming is held to.
 
 **Do not read the revs.** `PLAN.revN.md` and `ROADMAP.revN.md` are the
 history of how the final doc was reached; the executing skills work from the

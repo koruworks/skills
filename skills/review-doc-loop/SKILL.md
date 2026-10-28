@@ -42,6 +42,8 @@ rounds the loop may run before stopping to report; the default is **3**.
    merge inside the loop** — a merge has its own review gate. Record the drift
    in the first notes file and review touched files as the main branch has
    them.
+   `docs/acceptances/ATTENTION.md`, if the project has one, is part of the
+   review standard here as it is in review-doc.
 3. Tell the user in one line what you found and that you are entering the
    loop: the feature, the stem, the rev you are reviewing first, and the round
    cap.

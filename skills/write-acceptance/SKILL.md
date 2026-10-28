@@ -95,6 +95,11 @@ to set up, what to do, and the exact observable that closes it. These are
 what let the work be called done, so they are the last thing on the page and
 they are numbered, so the reader can answer "D.2 passed, D.3 showed X".
 
+**Re-check what acceptance has caught before.** `docs/acceptances/ATTENTION.md`,
+if the project has one, lists the systematic lessons from earlier acceptance
+sessions. Each entry that applies to this feature gets its own check — those
+are the first things a person should look at again.
+
 If a later round of work adds acceptance on top of an earlier one, append a
 new section rather than rewriting the old — they may have already worked
 through it.
@@ -103,6 +108,11 @@ through it.
 
 - Write it to `docs/<feature>/ACCEPTANCE.md` and commit it with the last
   phase.
+- [start-acceptance](../start-acceptance/SKILL.md) is the session in which
+  the user works through it; it records each verdict beside its check and
+  writes what looks systematic to `docs/acceptances/ATTENTION.<feature>.md`,
+  which [end-acceptance](../end-acceptance/SKILL.md) promotes, with the
+  user, into `docs/acceptances/ATTENTION.md`.
 - **Link it from `EXECUTION.md`** ("remaining acceptance is the checklist in
   ACCEPTANCE.md") and from your closing report, which stays a summary — the
   checklist lives here, not in a chat message that scrolls away.

@@ -11,6 +11,11 @@ and these in any case: instrument before guessing, prefer the capability the
 code already has, and start from the outcome rather than the proposed
 mechanism.
 
+Read `docs/acceptances/ATTENTION.md` too, if the project has one — the
+systematic lessons from acceptance testing. A bug that matches an entry there
+is an instance of a pattern: fix the instance, and say so, so the pattern's
+record grows.
+
 **Never assume or take a product decision.** Even a small fix can change what
 the customer sees or how the product behaves — an error message, an edge-case
 outcome, a default. When it does, stop and ask the user what the final

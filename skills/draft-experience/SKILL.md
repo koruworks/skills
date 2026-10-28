@@ -54,6 +54,10 @@ planning folder, unless it uses another.
    work — where this sits in the order, and what was already deliberately not
    built. **Reopening a deferral is a decision for the user, not a gap for you
    to fill.**
+   Read `docs/acceptances/ATTENTION.md` as well, if the project has one — the
+   missed requirements and design errors acceptance testing keeps finding.
+   Many were missing from a shape: a failure case, an empty state, a second
+   device. A shape that repeats one is not ready for review.
 4. **Look at the product.** Read enough of the code and the user guide to
    know what a person actually sees today in the area you are shaping — the
    existing commands, menus, surfaces and vocabulary. A shape written from the

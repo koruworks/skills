@@ -76,6 +76,10 @@ another.
    for modular, highly re-usable code; treat every touched area as an
    opportunity to improve the code, including breaking large files into
    modules.
+   Read `docs/acceptances/ATTENTION.md` as well, if the project has one: the
+   systematic lessons from acceptance testing — missed requirements, recurring
+   bugs, design errors. Check the shape and every phase against the entries
+   that apply, and say in the plan which ones you applied.
 4. **Before writing the plan, ask the user:**
    - their recommendations and constraints for this feature;
    - the use cases and verification tests that define success, so the work

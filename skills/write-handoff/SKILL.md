@@ -60,6 +60,11 @@ before anything else on the page.
   that cannot be recovered from the tree, so it is the part with the most
   value per line — a trap you name once is a trap the next agent does not pay
   for.
+  A trap that is systematic — one the next feature would hit too — also goes
+  in `docs/acceptances/ATTENTION.<feature>.md` as a candidate for
+  [end-acceptance](../end-acceptance/SKILL.md), if the project keeps
+  `docs/acceptances/`: the handoff is deleted when it is consumed, the
+  lesson must not be.
 - **The decisions taken while the user was away**, with a pointer to the
   questions log (wherever the project keeps open questions; if it has no
   convention, a questions section or file beside the plan). The next agent

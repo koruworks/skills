@@ -1,6 +1,6 @@
 ---
 name: end-acceptance
-description: Close out acceptance testing. Finds the open docs/acceptances/ATTENTION.<feature>.md candidate files that start-acceptance left, compares each candidate with docs/acceptances/ATTENTION.md, and for every one not already there asks the user, one at a time, whether it is systematic and settles the exact wording with them before it is moved; then retires the feature file. Use when the user says acceptance is finished, asks to promote or review the acceptance lessons, or invokes /end-acceptance [feature]. Never promotes a lesson in its own wording.
+description: Close out acceptance testing. Finds the open docs/acceptances/ATTENTION.<feature>.md candidate files that start-acceptance left, compares each candidate with docs/acceptances/ATTENTION.md, and for every one not already there asks the user, one at a time, whether it is systematic and settles the exact wording with them before it is moved; then retires the feature file. Runs the project's full test suite, lint and typecheck once first, since the acceptance session skipped them. Use when the user says acceptance is finished, asks to promote or review the acceptance lessons, or invokes /end-acceptance [feature]. Never promotes a lesson in its own wording.
 ---
 
 # End acceptance testing
@@ -30,6 +30,16 @@ them, and the session stops there.
    against it, and the new entries must use its grouping and its voice. If it
    does not exist yet, you will create it with a two-line header: what it is,
    and that every shaping, planning, building and reviewing skill reads it.
+
+## Run the full tests, once
+
+The acceptance session ran no suite — it is too slow to run while a person
+waits — so the tree as the session left it is unverified. Run the project's
+full test suite, lint and typecheck now, once, before anything is settled.
+A failure is a finding: fix it with [fix-bug](../fix-bug/SKILL.md) when the
+cause is small and clear, otherwise carry it to the questions log or the V2
+rev with what was seen. The report says what ran and what came back, and a
+lesson is not promoted on a red tree without the report saying it is red.
 
 ## Compare
 

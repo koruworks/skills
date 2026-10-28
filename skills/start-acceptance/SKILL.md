@@ -1,6 +1,6 @@
 ---
 name: start-acceptance
-description: Open an acceptance-testing session — the user is about to try finished work by hand. Points them at the feature's ACCEPTANCE.md, or writes one from what actually changed when there is none, then takes their notes, screenshots and corrections one at a time, recording each verdict beside its check and fixing or carrying what it finds. Anything that looks like a pattern rather than an incident — a missed requirement, a recurring bug, a design error — is written as a candidate to docs/acceptances/ATTENTION.<feature>.md for end-acceptance to promote, with the user, into docs/acceptances/ATTENTION.md. Use when the user says they are starting acceptance, about to test or try the feature, or invokes /start-acceptance <feature>.
+description: Open an acceptance-testing session — the user is about to try finished work by hand. Points them at the feature's ACCEPTANCE.md, or writes one from what actually changed when there is none, then takes their notes, screenshots and corrections one at a time, recording each verdict beside its check and fixing or carrying what it finds. Anything that looks like a pattern rather than an incident — a missed requirement, a recurring bug, a design error — is written as a candidate to docs/acceptances/ATTENTION.<feature>.md for end-acceptance to promote, with the user, into docs/acceptances/ATTENTION.md. Runs no test suite during the session, because it is too slow while a person waits; end-acceptance runs it once. Use when the user says they are starting acceptance, about to test or try the feature, or invokes /start-acceptance <feature>.
 ---
 
 # Start acceptance testing
@@ -78,6 +78,12 @@ sends:
 - **Never argue a correction away.** If it is wrong for the user, it is
   wrong. Find out whether the shape, the plan, the build or the review let it
   through — that is what the candidate file needs.
+- **Do not run the test suite.** It takes too long, and the user is sitting
+  there with the app open. A fix made in the session gets the one targeted
+  test for what it touched, if that runs in seconds, and nothing more; the
+  full suite, lint and typecheck run once, in
+  [end-acceptance](../end-acceptance/SKILL.md). Say in the record that a fix
+  is unverified beyond that, so nobody reads it as tested.
 
 ## Candidates — `docs/acceptances/ATTENTION.<feature>.md`
 
@@ -120,6 +126,7 @@ When the user says they are done, or stops sending:
   [close-plan](../close-plan/SKILL.md) and
   [close-roadmap](../close-roadmap/SKILL.md) retire the list, check by
   check; do not retire it here.
+- The suite has not run. Say so; end-acceptance runs it.
 - Commit the record and the candidate file with
   [commit-changes](../commit-changes/SKILL.md): show the message, commit on
   approval, never push.

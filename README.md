@@ -61,6 +61,7 @@ your principles, doc map, product status page or decision records, it means
 | [merge-branch-mac](skills/merge-branch-mac/SKILL.md) | Merge Windows-first work into the mac branch: merge-branch's gate, then a per-change verdict (translates, needs a mac seam, deferred) recorded in the platform catch-up tracker. |
 | [fix-bug](skills/fix-bug/SKILL.md) | Fix a bug or make a small improvement: root cause, justified solution, and the simplification the bug points at. |
 | [write-release-notes](skills/write-release-notes/SKILL.md) | Write the next release's descriptor and notes for a channel, following the project's own release-writing instructions; never publishes. |
+| [release-nightly](skills/release-nightly/SKILL.md) | Publish the next nightly by the project's own process: check main is green and the tag current, write the notes through write-release-notes, move the tag once the user has them, then watch the build and check the release. |
 
 ### How they chain
 
@@ -76,6 +77,7 @@ acceptance:  start-acceptance → verdicts beside the checks, candidates in ATTE
 a PR:        start-pr-review → start-acceptance → end-acceptance → end-pr-review
 next session: resume-handoff → execute-plan / execute-roadmap
 throughout:  commit-changes · merge-branch · merge-branch-mac · fix-bug · write-release-notes
+a nightly:   release-nightly → write-release-notes → tag → watch the build
 ```
 
 A small change that touches one area, adds no persistent state, no external

@@ -62,6 +62,7 @@ your principles, doc map, product status page or decision records, it means
 | [fix-bug](skills/fix-bug/SKILL.md) | Fix a bug or make a small improvement: root cause, justified solution, and the simplification the bug points at. |
 | [write-release-notes](skills/write-release-notes/SKILL.md) | Write the next release's descriptor and notes for a channel, following the project's own release-writing instructions; never publishes. |
 | [release-nightly](skills/release-nightly/SKILL.md) | Publish the next nightly by the project's own process: check main is green and the tag current, write the notes through write-release-notes, move the tag once the user has them, then watch the build and check the release. |
+| [release-stable](skills/release-stable/SKILL.md) | Publish the next stable version by the project's own process: check main is green and the version free, write the notes through write-release-notes, publish any hand-built platforms, push the version tag once the user has the notes, then watch the build and check the release and what is marked latest. |
 
 ### How they chain
 
@@ -78,6 +79,7 @@ a PR:        start-pr-review → start-acceptance → end-acceptance → end-pr-
 next session: resume-handoff → execute-plan / execute-roadmap
 throughout:  commit-changes · merge-branch · merge-branch-mac · fix-bug · write-release-notes
 a nightly:   release-nightly → write-release-notes → tag → watch the build
+a stable:    release-stable → write-release-notes → hand-built platforms → push v<version> → watch the build
 ```
 
 A small change that touches one area, adds no persistent state, no external
